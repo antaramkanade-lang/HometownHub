@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Hometown Hub</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/auth.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="auth-page">
+
+    <a href="/" class="auth-logo">
+        <i class="fa-solid fa-location-dot"></i>
+        Hometown<span>Hub</span>
+    </a>
+
+    <main class="auth-container">
+
+        <div class="auth-left">
+
+            <div class="auth-tag">
+                ✦ YOUR COMMUNITY STARTS HERE
+            </div>
+
+            <h1>
+                Welcome <br>
+                <span>Back!</span> ⚡
+            </h1>
+
+            <p>
+                Your hometown, your people, your stories.
+                Log in and reconnect with your community.
+            </p>
+
+            <div class="auth-decoration">
+                🌆 ✨ 💬
+            </div>
+
+        </div>
+
+        <div class="auth-card">
+
+            <div class="auth-card-header">
+                <div class="auth-icon">👋</div>
+
+                <h2>Login to your account</h2>
+
+                <p>Good to have you back!</p>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+
+                    <div class="input-box">
+                        <i class="fa-regular fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            id="loginEmail"
+                            name="email"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+
+                    <div class="input-box">
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button type="button" class="show-password" aria-label="Show password">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-submit">
+                    Login <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <p class="auth-switch">
+                    Don't have an account?
+                    <a href="/signup">Sign Up</a>
+                </p>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <script src="/auth.js"></script>
+
+</body>
+</html>

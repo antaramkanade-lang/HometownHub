@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Community Feed | Hometown Hub</title>
+
+    <link rel="stylesheet" href="/dashboard.css">
+    <link rel="stylesheet" href="/feed.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="dashboard-nav">
+
+    <a href="/" class="dashboard-logo">
+        📍 Hometown<span>Hub</span>
+    </a>
+
+    <div class="dashboard-actions">
+
+        <a href="/dashboard">Dashboard</a>
+
+        <a href="/communities" class="profile-btn">
+            Communities
+        </a>
+
+        <a href="/notifications" class="notification-bell-btn" title="Notifications">
+            <i class="fa-regular fa-bell"></i>
+
+            <% if (unreadNotificationCount > 0) { %>
+                <span class="notification-badge">
+                    <%= unreadNotificationCount > 99 ? "99+" : unreadNotificationCount %>
+                </span>
+            <% } %>
+        </a>
+
+    </div>
+
+</nav>
+
+    <main class="feed-container">
+
+        <div class="welcome-badge">✦ YOUR COMMUNITY SPACE</div>
+
+        <h1>Community <span>Feed</span> 📰</h1>
+
+        <p class="feed-subtitle">
+            Discover what's happening in your communities.
+        </p>
+
+        <a href="/share-story" class="dashboard-btn">
+            ✍️ Share a Story
+        </a>
+
+        <% if (feedPosts.length > 0) { %>
+
+            <!-- FEED SEARCH AND FILTER -->
+<div class="feed-search-bar">
+
+    <div class="feed-search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+            type="text"
+            id="feedSearch"
+            placeholder="Search stories, people, communities..."
+        >
+    </div>
+
+    <select id="communityFilter">
+        <option value="all">🌍 All Communities</option>
+
+        <% const uniqueCommunities = [...new Map(
+            feedPosts
+                .filter(post => post.community)
+                .map(post => [
+                    post.community._id.toString(),
+                    post.community
+                ])
+        ).values()]; %>
+
+        <% uniqueCommunities.forEach(community => { %>
+            <option value="<%= community._id %>">
+                <%= community.name %>
+            </option>
+        <% }) %>
+    </select>
+
+</div>
+
+<p id="feedNoResults" class="feed-no-results" hidden>
+    🔍 No stories found. Try another search!
+</p>
+
+            <div class="feed-posts">
+
+                <% feedPosts.forEach(post => { %>
+
+                    <article
+    class="feed-card"
+    data-community="<%= post.community ? post.community._id : '' %>"
+    data-search="<%= [
+        post.content || '',
+        post.author ? post.author.name : '',
+        post.community ? post.community.name : ''
+    ].join(' ').toLowerCase() %>"
+>
+
+                        <div class="feed-author">
+
+                            <% if (post.author && post.author.profilePicture) { %>
+                                <img
+                                    src="<%= post.author.profilePicture %>"
+                                    alt="Profile"
+                                    class="feed-avatar"
+                                >
+                            <% } else { %>
+                                <div class="feed-avatar-placeholder">👤</div>
+                            <% } %>
+
+                            <div>
+                                <h3>
+                                    <%= post.author ? post.author.name : "Unknown User" %>
+                                </h3>
+
+                                <p>
+                                    🌍 <%= post.community ? post.community.name : "Community" %>
+                                    ·
+                                    <%= new Date(post.createdAt).toLocaleDateString("en-IN") %>
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <% if (post.content) { %>
+                            <p class="feed-content"><%= post.content %></p>
+                        <% } %>
+
+                        <% if (post.image) { %>
+                            <img
+                                src="<%= post.image %>"
+                                alt="Post image"
+                                class="feed-image"
+                            >
+                        <% } %>
+
+                        <div class="feed-engagement">
+
+                            <button
+    type="button"
+    class="toggle-comments-btn"
+    aria-expanded="false"
+    aria-controls="comments-<%= post._id %>"
+    onclick="toggleComments('<%= post._id %>', this)"
+>
+    <i class="fa-regular fa-comment"></i>
+    View Comments
+    (<%= post.comments ? post.comments.length : 0 %>)
+</button>
+
+    <form action="/posts/<%= post._id %>/like" method="POST">
+
+        <input type="hidden" name="returnTo" value="feed">
+
+        <% const isLiked = (post.likes || []).some(
+            id => id.toString() === user._id.toString()
+        ); %>
+
+        <button type="submit" class="feed-like-btn <%= isLiked ? 'liked' : '' %>">
+
+            <i class="<%= isLiked ? 'fa-solid' : 'fa-regular' %> fa-heart"></i>
+
+            <%= isLiked ? "Unlike" : "Like" %>
+
+            (<%= post.likes ? post.likes.length : 0 %>)
+
+        </button>
+
+    </form>
+
+</div>
+<!-- SHOW / HIDE COMMENTS BUTTON -->
+<!-- COMMENTS SECTION -->
+<div
+    class="feed-comments-section"
+    id="comments-<%= post._id %>"
+    hidden
+>
+
+    <h4>
+        <i class="fa-regular fa-comments"></i>
+        Comments
+        (<%= post.comments ? post.comments.length : 0 %>)
+    </h4>
+
+    <% if (post.comments && post.comments.length > 0) { %>
+
+        <div class="feed-comments-list">
+
+            <% post.comments.forEach(comment => { %>
+
+                <div class="feed-comment">
+
+                    <div class="feed-comment-avatar">
+
+                        <% if (comment.author && comment.author.profilePicture) { %>
+
+                            <img
+                                src="<%= comment.author.profilePicture %>"
+                                alt="Profile"
+                            >
+
+                        <% } else { %>
+
+                            <i class="fa-solid fa-user"></i>
+
+                        <% } %>
+
+                    </div>
+
+                    <div class="feed-comment-content">
+
+                        <strong>
+                            <%= comment.author ? comment.author.name : "User" %>
+                        </strong>
+
+                        <p><%= comment.text %></p>
+
+                        <% if (
+    comment.author &&
+    comment.author._id.toString() === user._id.toString()
+) { %>
+
+    <form
+        action="/posts/<%= post._id %>/comments/<%= comment._id %>/delete"
+        method="POST"
+        onsubmit="return confirm('Are you sure you want to delete this comment?');"
+    >
+        <input type="hidden" name="returnTo" value="feed">
+
+        <button type="submit" class="feed-delete-comment-btn">
+            <i class="fa-solid fa-trash"></i>
+            Delete
+        </button>
+    </form>
+
+<% } %>
+
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    <% } else { %>
+
+        <p class="no-feed-comments">
+            No comments yet. Start the conversation!
+        </p>
+
+    <% } %>
+
+    <!-- ADD COMMENT FORM -->
+    <form
+        action="/posts/<%= post._id %>/comments"
+        method="POST"
+        class="feed-comment-form"
+    >
+
+        <input type="hidden" name="returnTo" value="feed">
+
+        <input
+            type="text"
+            name="text"
+            placeholder="Write a comment..."
+            maxlength="500"
+            required
+        >
+
+        <button type="submit">
+            <i class="fa-solid fa-paper-plane"></i>
+            Post
+        </button>
+
+    </form>
+
+</div>
+
+                        <% if (post.community) { %>
+                            <a
+                                href="/communities/<%= post.community._id %>"
+                                class="feed-community-link"
+                            >
+                                View Post in Community →
+                            </a>
+                        <% } %>
+
+                    </article>
+
+                <% }) %>
+
+            </div>
+
+        <% } else { %>
+
+            <div class="feed-empty">
+                <h2>No posts in your feed yet!</h2>
+                <p>Join communities to discover stories shared by other members.</p>
+                <a href="/communities" class="dashboard-btn">
+                    Explore Communities
+                </a>
+            </div>
+
+        <% } %>
+
+    </main>
+
+    <script>
+    function toggleComments(postId, button) {
+        const commentsSection = document.getElementById(
+            "comments-" + postId
+        );
+
+        if (!commentsSection) return;
+
+        const isOpening = commentsSection.hidden;
+
+        commentsSection.hidden = !isOpening;
+        button.setAttribute("aria-expanded", String(isOpening));
+
+        const commentCount = button.textContent.match(/\(\d+\)/)?.[0] || "";
+
+        button.innerHTML = isOpening
+            ? `<i class="fa-regular fa-comment"></i> Hide Comments ${commentCount}`
+            : `<i class="fa-regular fa-comment"></i> View Comments ${commentCount}`;
+    }
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const searchInput = document.getElementById("feedSearch");
+    const communityFilter = document.getElementById("communityFilter");
+    const posts = document.querySelectorAll(".feed-card");
+    const noResults = document.getElementById("feedNoResults");
+
+    if (!searchInput || !communityFilter || !noResults) return;
+
+    function filterFeed() {
+
+        const searchText = searchInput.value.toLowerCase().trim();
+        const selectedCommunity = communityFilter.value;
+
+        let visibleCount = 0;
+
+        posts.forEach(post => {
+
+            const postText = post.dataset.search || "";
+            const communityId = post.dataset.community || "";
+
+            const matchesSearch = postText.includes(searchText);
+
+            const matchesCommunity =
+                selectedCommunity === "all" ||
+                communityId === selectedCommunity;
+
+            const shouldShow = matchesSearch && matchesCommunity;
+
+            post.hidden = !shouldShow;
+
+            if (shouldShow) visibleCount++;
+        });
+
+        noResults.hidden = visibleCount !== 0;
+    }
+
+    searchInput.addEventListener("input", filterFeed);
+    communityFilter.addEventListener("change", filterFeed);
+
+});
+</script>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/notifications-live.js"></script>
+</body>
+</html>

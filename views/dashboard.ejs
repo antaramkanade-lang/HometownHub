@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Hometown Hub</title>
+
+    <link rel="stylesheet" href="/dashboard.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="dashboard-nav">
+
+        <a href="/" class="dashboard-logo">
+            <i class="fa-solid fa-location-dot"></i>
+            Hometown<span>Hub</span>
+        </a>
+
+        <div class="dashboard-actions">
+
+    <a href="/" class="home-nav-btn">
+    <i class="fa-solid fa-house"></i>
+    Home
+</a>
+    <a href="/profile" class="profile-btn">
+    <i class="fa-solid fa-user"></i>
+    My Profile
+</a>
+<a href="/communities" class="profile-btn">
+    <i class="fa-solid fa-users"></i>
+    Communities
+</a>
+<a href="/feed" class="profile-btn">
+    <i class="fa-solid fa-newspaper"></i>
+    Community Feed
+</a>
+
+            <form action="/logout" method="POST">
+                <button type="submit" class="logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </button>
+            </form>
+
+        </div>
+
+    </nav>
+
+    <main class="dashboard-container">
+
+        <div class="welcome-badge">
+            ✦ YOUR COMMUNITY SPACE
+        </div>
+
+        <h1>
+            Welcome,
+            <span><%= user.name %>!</span> ⚡
+        </h1>
+
+        <p class="dashboard-subtitle">
+            Your Hometown Hub journey starts here.
+        </p>
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card">
+
+    <div class="dashboard-profile-avatar">
+
+        <% if (user.profilePicture) { %>
+
+            <img
+                src="<%= user.profilePicture %>"
+                alt="<%= user.name %>'s profile picture"
+                class="dashboard-profile-img"
+            >
+
+        <% } else { %>
+
+            <i class="fa-solid fa-user"></i>
+
+        <% } %>
+
+    </div>
+
+    <h2>My Profile</h2>
+
+    <div class="profile-details">
+
+    <p><strong>Name:</strong> <%= user.name %></p>
+
+    <p><strong>Email:</strong> <%= user.email %></p>
+
+    <p><strong>Hometown:</strong> <%= user.hometown || "Not added" %></p>
+
+        <a href="/profile" class="dashboard-btn">
+        <i class="fa-solid fa-user-pen"></i>
+        Edit Profile
+    </a>
+<!-- NOTIFICATION BELL -->
+<a href="/notifications" class="notification-bell-btn" title="Notifications">
+
+    <i class="fa-regular fa-bell"></i>
+
+    <% if (unreadNotificationCount > 0) { %>
+        <span class="notification-badge">
+            <%= unreadNotificationCount > 99 ? "99+" : unreadNotificationCount %>
+        </span>
+    <% } %>
+
+</a>
+</div> <!-- Closes profile-details -->
+
+</div> <!-- Closes My Profile dashboard-card -->
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">🌍</div>
+
+                <h2>Explore Communities</h2>
+
+                <p>
+                    Discover people, stories, and communities
+                    connected to your hometown.
+                </p>
+
+                <a href="/#communities" class="dashboard-btn">
+                    Explore Communities
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <!-- MY STORIES CARD -->
+<div class="dashboard-card">
+
+    <div class="card-icon">💬</div>
+
+    <h2>My Stories</h2>
+
+    <p>
+        See the stories and experiences you've shared
+        with your communities.
+    </p>
+
+    <div class="stories-count">
+        <span class="stories-number"><%= myPostsCount %></span>
+
+        <span class="stories-label">
+            <%= myPostsCount === 1 ? "Story Shared" : "Stories Shared" %>
+        </span>
+    </div>
+
+    <div class="story-actions">
+
+        <a href="/share-story" class="dashboard-btn">
+            <i class="fa-solid fa-pen"></i>
+            Share a Story
+        </a>
+
+        <a href="/my-stories" class="dashboard-btn story-view-btn">
+            <i class="fa-solid fa-book-open"></i>
+            View My Stories
+        </a>
+
+    </div>
+
+</div>
+    <div class="story-actions">
+
+</div>
+
+</div>
+        </div> <!-- END OF DASHBOARD GRID -->
+
+        <!-- MY COMMUNITIES SECTION -->
+        <section class="my-communities-section">
+
+    <div class="my-communities-heading">
+        <div>
+            <p class="section-label">✦ YOUR COMMUNITY SPACE</p>
+            <h2>My <span>Communities</span></h2>
+            <p>Stay connected with the communities you've joined.</p>
+        </div>
+
+        <a href="/communities" class="explore-community-btn">
+            Explore Communities →
+        </a>
+    </div>
+
+    <% if (myCommunities && myCommunities.length > 0) { %>
+
+        <div class="my-communities-grid">
+
+            <% myCommunities.forEach(community => { %>
+
+                <div class="my-community-card">
+
+                    <div class="my-community-icon">🌍</div>
+
+                    <span class="my-community-category">
+                        <%= community.category %>
+                    </span>
+
+                    <h3><%= community.name %></h3>
+
+                    <p class="my-community-description">
+                        <%= community.description %>
+                    </p>
+
+                    <p class="my-community-location">
+                        📍 <%= community.city || "Online Community" %>
+                    </p>
+
+                    <div class="my-community-footer">
+
+                        <span class="joined-badge">
+                            ✓ Joined
+                        </span>
+
+                        <a href="/communities/<%= community._id %>">
+    View Community →
+</a>
+
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    <% } else { %>
+
+        <div class="my-communities-empty">
+
+            <div class="empty-community-icon">🌐</div>
+
+            <h3>You haven't joined any communities yet!</h3>
+
+            <p>
+                Discover people who share your interests and hometown.
+            </p>
+
+            <a href="/communities">
+                Find Communities →
+            </a>
+
+        </div>
+
+    <% } %>
+
+</section>
+
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+<script src="/notifications-live.js"></script>
+
+</body>
+</html>

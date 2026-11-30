@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Share a Story | Hometown Hub</title>
+
+    <link rel="stylesheet" href="/dashboard.css">
+    <link rel="stylesheet" href="/share-story.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <nav class="dashboard-nav">
+
+    <a href="/" class="dashboard-logo">
+        <i class="fa-solid fa-location-dot"></i>
+        Hometown<span>Hub</span>
+    </a>
+
+    <div class="dashboard-actions">
+        <a href="/dashboard">Dashboard</a>
+
+        <a href="/my-stories" class="profile-btn">
+            <i class="fa-solid fa-book-open"></i>
+            My Stories
+        </a>
+
+        <a href="/notifications" class="notification-bell-btn" title="Notifications">
+            <span class="bell-icon">🔔</span>
+
+            <% if (unreadNotificationCount > 0) { %>
+                <span class="notification-badge">
+                    <%= unreadNotificationCount > 99 ? "99+" : unreadNotificationCount %>
+                </span>
+            <% } %>
+        </a>
+    </div>
+
+</nav>
+
+    <main class="share-story-container">
+
+        <div class="welcome-badge">
+            ✦ SHARE YOUR EXPERIENCES
+        </div>
+
+        <h1>Share Your <span>Story</span> ✨</h1>
+
+        <p class="share-story-subtitle">
+            Share your memories, experiences, and moments with your community.
+        </p>
+
+        <div class="share-story-card">
+
+            <% if (myCommunities.length > 0) { %>
+
+                <form action="/share-story" method="POST" enctype="multipart/form-data">
+
+                    <label for="community">Select Community</label>
+
+                    <select name="community" id="community" required>
+                        <option value="">Choose a community</option>
+
+                        <% myCommunities.forEach(community => { %>
+
+                            <option value="<%= community._id %>">
+                                <%= community.name %>
+                                <%= community.city ? " - " + community.city : "" %>
+                            </option>
+
+                        <% }) %>
+                    </select>
+
+                    <label for="content">Your Story</label>
+
+                    <textarea
+                        name="content"
+                        id="content"
+                        rows="7"
+                        maxlength="1000"
+                        placeholder="What's happening in your hometown? Share your experiences..."
+                    ></textarea>
+
+                    <label for="image">Upload a Photo (Optional)</label>
+
+                    <input
+                        type="file"
+                        name="image"
+                        id="image"
+                        accept="image/*"
+                    >
+
+                    <button type="submit" class="publish-story-btn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Publish Story
+                    </button>
+
+                </form>
+
+            <% } else { %>
+
+                <div class="no-communities-message">
+
+                    <h3>You're not part of any communities yet!</h3>
+
+                    <p>
+                        Join a community before sharing your first story.
+                    </p>
+
+                    <a href="/communities" class="dashboard-btn">
+                        Explore Communities →
+                    </a>
+
+                </div>
+
+            <% } %>
+
+        </div>
+
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+<script src="/notifications-live.js"></script>
+
+</body>
+</html>

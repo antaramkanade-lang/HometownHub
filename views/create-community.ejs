@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Community | Hometown Hub</title>
+
+    <link rel="stylesheet" href="/create-community.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+    <a href="/" class="logo">
+        <i class="fa-solid fa-location-dot"></i>
+        Hometown<span>Hub</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/communities">Communities</a>
+        <a href="/profile">My Profile</a>
+
+        <a href="/notifications" class="notification-bell-btn" title="Notifications">
+            <span class="bell-icon">🔔</span>
+
+            <% if (typeof unreadNotificationCount !== "undefined" && unreadNotificationCount > 0) { %>
+                <span class="notification-badge">
+                    <%= unreadNotificationCount > 99 ? "99+" : unreadNotificationCount %>
+                </span>
+            <% } %>
+        </a>
+    </div>
+
+</nav>
+
+    <main class="container">
+
+        <div class="page-heading">
+
+            <p class="eyebrow">✦ BUILD YOUR COMMUNITY</p>
+
+            <h1>Create a <span>Community.</span></h1>
+
+            <p>
+                Bring people together around your hometown,
+                interests, and shared experiences.
+            </p>
+
+        </div>
+
+        <section class="form-card">
+
+            <div class="form-heading">
+                <div>
+                    <h2>Community Details</h2>
+                    <p>Start something meaningful with your people.</p>
+                </div>
+
+                <div class="heading-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+            </div>
+
+            <% if (error) { %>
+                <div class="error-message">
+                    <%= error %>
+                </div>
+            <% } %>
+
+            <form action="/communities/create" method="POST">
+
+                <div class="form-group">
+
+                    <label for="name">Community Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="e.g. Pune Photography Club"
+                        maxlength="80"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="description">Description</label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        placeholder="What is your community about?"
+                        maxlength="500"
+                        rows="5"
+                        required
+                    ></textarea>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="category">Category</label>
+
+                        <select id="category" name="category" required>
+
+                            <option value="">Select category</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Food">Food</option>
+                            <option value="Art">Art</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Education">Education</option>
+                            <option value="General">General</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="city">City / Hometown</label>
+
+                        <input
+                            type="text"
+                            id="city"
+                            name="city"
+                            placeholder="e.g. Pune"
+                            maxlength="100"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="info-box">
+                    <i class="fa-solid fa-circle-info"></i>
+                    You'll automatically become the first member of your community.
+                </div>
+
+                <div class="form-actions">
+
+                    <a href="/communities" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="create-btn">
+                        <i class="fa-solid fa-plus"></i>
+                        Create Community
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+<script src="/notifications-live.js"></script>
+
+</body>
+</html>

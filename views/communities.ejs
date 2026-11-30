@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Communities | Hometown Hub</title>
+
+    <link rel="stylesheet" href="/communities.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+    <a href="/" class="logo">Hometown<span>Hub</span></a>
+
+    <div class="nav-links">
+
+        <a href="/dashboard">Dashboard</a>
+
+        <a href="/profile">My Profile</a>
+
+        <a href="/communities">Communities</a>
+
+        <a href="/notifications" class="notification-bell-btn" title="Notifications">
+    <span class="bell-icon">🔔</span>
+
+    <% if (unreadNotificationCount > 0) { %>
+        <span class="notification-badge">
+            <%= unreadNotificationCount > 99 ? "99+" : unreadNotificationCount %>
+        </span>
+    <% } %>
+</a>
+
+    </div>
+
+</nav>
+
+    <main class="container">
+
+        <div class="page-heading">
+            <p class="eyebrow">✦ FIND YOUR PEOPLE</p>
+
+            <h1>Explore <span>Communities</span></h1>
+
+            <p>Discover people who share your hometown and interests.</p>
+            <a href="/communities/create" class="create-community-link">
+    + Create Community
+</a>
+        </div>
+        <div class="community-grid">
+
+            <% if (communities.length === 0) { %>
+
+                <div class="empty-state">
+                    <h2>No communities yet</h2>
+                    <p>Communities will appear here once they are added.</p>
+                </div>
+
+            <% } %>
+
+            <!-- COMMUNITY SEARCH AND FILTERS -->
+<section class="community-search-section">
+
+    <div class="search-container">
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+            type="text"
+            id="communitySearch"
+            placeholder="Search communities by name..."
+            autocomplete="off"
+        >
+    </div>
+
+    <div class="community-filters">
+
+        <select id="cityFilter">
+            <option value="">All Cities</option>
+        </select>
+
+        <select id="categoryFilter">
+            <option value="">All Categories</option>
+        </select>
+
+        <label class="joined-filter">
+            <input type="checkbox" id="joinedFilter">
+            My Communities Only
+        </label>
+
+        <button type="button" id="clearFilters">
+            Clear Filters
+        </button>
+
+    </div>
+
+    <p id="communityResultCount"></p>
+
+    <div id="noSearchResults" style="display: none;">
+        <h3>No matching communities found 🔍</h3>
+        <p>Try changing your search or filters.</p>
+    </div>
+
+</section>
+
+            <% communities.forEach(community => { %>
+
+                <div
+    class="community-card"
+    data-name="<%= community.name %>"
+    data-city="<%= community.city || '' %>"
+    data-category="<%= community.category || '' %>"
+    data-joined="<%= community.members.some(member => member.toString() === userId.toString()) %>"
+>
+
+                    <div class="community-icon">🌍</div>
+
+                    <p class="category"><%= community.category %></p>
+
+                    <h2>
+    <a href="/communities/<%= community._id %>" class="community-title-link">
+        <%= community.name %>
+    </a>
+</h2>
+
+                    <p class="description">
+                        <%= community.description %>
+                    </p>
+
+                    <p class="city">
+                        📍 <%= community.city || "Online Community" %>
+                    </p>
+
+                    <p class="members">
+                        👥 <%= community.members.length %> members
+                    </p>
+
+                    <% const joined = community.members.some(
+                        member => member.toString() === userId.toString()
+                    ); %>
+
+                    <a href="/communities/<%= community._id %>" class="view-community-btn">
+    View Community →
+</a>
+
+                    <% if (joined) { %>
+
+                        <form action="/communities/<%= community._id %>/leave" method="POST">
+                            <button class="leave-btn" type="submit">
+                                Leave Community
+                            </button>
+                        </form>
+
+                    <% } else { %>
+
+                        <form action="/communities/<%= community._id %>/join" method="POST">
+                            <button class="join-btn" type="submit">
+                                Join Community
+                            </button>
+                        </form>
+
+                    <% } %>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    </main>
+    <script src="/community-search.js" defer></script>
+
+    <script src="/socket.io/socket.io.js"></script>
+<script src="/notifications-live.js"></script>
+
+</body>
+</html>

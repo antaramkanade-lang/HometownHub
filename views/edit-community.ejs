@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Community | Hometown Hub</title>
+
+    <link rel="stylesheet" href="/create-community.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+    <a href="/" class="logo">
+        <i class="fa-solid fa-location-dot"></i>
+        Hometown<span>Hub</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/communities">Communities</a>
+        <a href="/profile">My Profile</a>
+
+        <a href="/notifications" class="notification-bell-btn" title="Notifications">
+            <span class="bell-icon">🔔</span>
+
+            <% if (typeof unreadNotificationCount !== "undefined" && unreadNotificationCount > 0) { %>
+                <span class="notification-badge">
+                    <%= unreadNotificationCount > 99 ? "99+" : unreadNotificationCount %>
+                </span>
+            <% } %>
+        </a>
+    </div>
+
+</nav>
+
+    <main class="container">
+
+        <div class="page-heading">
+
+            <p class="eyebrow">✦ COMMUNITY MANAGEMENT</p>
+
+            <h1>Edit Your <span>Community.</span></h1>
+
+            <p>Update your community information.</p>
+
+        </div>
+
+        <section class="form-card">
+
+            <div class="form-heading">
+                <div>
+                    <h2>Community Details</h2>
+                    <p>Make changes to your community.</p>
+                </div>
+
+                <div class="heading-icon">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                </div>
+            </div>
+
+            <% if (error) { %>
+                <div class="error-message">
+                    <%= error %>
+                </div>
+            <% } %>
+
+            <form action="/communities/<%= community._id %>/edit" method="POST">
+
+                <div class="form-group">
+
+                    <label for="name">Community Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        value="<%= community.name %>"
+                        maxlength="80"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="description">Description</label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        maxlength="500"
+                        rows="5"
+                        required
+                    ><%= community.description %></textarea>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="category">Category</label>
+
+                        <select id="category" name="category" required>
+
+                            <% ["Technology", "Travel", "Food", "Art", "Sports", "Education", "General"].forEach(category => { %>
+
+                                <option
+                                    value="<%= category %>"
+                                    <%= community.category === category ? "selected" : "" %>
+                                >
+                                    <%= category %>
+                                </option>
+
+                            <% }) %>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="city">City / Hometown</label>
+
+                        <input
+                            type="text"
+                            id="city"
+                            name="city"
+                            value="<%= community.city %>"
+                            maxlength="100"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <a href="/communities/<%= community._id %>" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="create-btn">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+<script src="/notifications-live.js"></script>
+
+</body>
+</html>

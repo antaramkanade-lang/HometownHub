@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>Notifications | Hometown Hub</title>
+
+<link rel="stylesheet" href="/notifications.css">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet">
+```
+
+</head>
+
+<body>
+
+```
+<nav class="notification-navbar">
+
+    <a href="/dashboard" class="brand">
+        <i class="fa-solid fa-bolt"></i> Hometown Hub
+    </a>
+
+    <a href="/dashboard" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i> Dashboard
+    </a>
+
+</nav>
+
+<main class="notifications-container">
+
+    <div class="notifications-header">
+
+        <div>
+            <span class="page-label">STAY CONNECTED</span>
+
+            <h1>
+                <i class="fa-solid fa-bell"></i>
+                Notifications
+            </h1>
+
+            <p>See what's happening in your communities.</p>
+        </div>
+
+        <% if (notifications.some(n => !n.isRead)) { %>
+
+            <form action="/notifications/read-all" method="POST">
+
+                <button type="submit" class="mark-all-btn">
+                    <i class="fa-solid fa-check-double"></i>
+                    Mark All as Read
+                </button>
+
+            </form>
+
+        <% } %>
+
+    </div>
+
+    <% if (notifications.length === 0) { %>
+
+        <div class="empty-notifications">
+
+            <div class="empty-icon">
+                <i class="fa-regular fa-bell"></i>
+            </div>
+
+            <h2>No notifications yet!</h2>
+
+            <p>
+                When someone likes or comments on your posts,
+                or joins your community, you'll see it here.
+            </p>
+
+            <a href="/feed" class="explore-btn">
+                Explore Community Feed
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    <% } else { %>
+
+        <div class="notifications-list">
+
+            <% notifications.forEach(notification => { %>
+
+                <div class="notification-card <%= notification.isRead ? '' : 'unread' %>">
+
+                    <div class="notification-avatar">
+
+                        <% if (notification.sender && notification.sender.profilePicture) { %>
+
+                            <img
+                                src="<%= notification.sender.profilePicture %>"
+                                alt="Profile Picture"
+                            >
+
+                        <% } else { %>
+
+                            <i class="fa-solid fa-user"></i>
+
+                        <% } %>
+
+                        <span class="notification-type-icon">
+
+                            <% if (notification.type === "like") { %>
+
+                                <i class="fa-solid fa-heart"></i>
+
+                            <% } else if (notification.type === "comment") { %>
+
+                                <i class="fa-solid fa-comment"></i>
+
+                            <% } else { %>
+
+                                <i class="fa-solid fa-users"></i>
+
+                            <% } %>
+
+                        </span>
+
+                    </div>
+
+                    <div class="notification-content">
+
+                        <a
+                            href="/notifications/<%= notification._id %>/open"
+                            class="notification-message-link"
+                        >
+
+                            <p class="notification-message">
+                                <%= notification.message %>
+                            </p>
+
+                        </a>
+
+                        <span class="notification-time">
+
+                            <i class="fa-regular fa-clock"></i>
+
+                            <%= new Date(notification.createdAt).toLocaleString("en-IN") %>
+
+                        </span>
+
+                    </div>
+
+                    <div class="notification-actions">
+
+                        <% if (!notification.isRead) { %>
+
+                            <form
+                                action="/notifications/<%= notification._id %>/read"
+                                method="POST"
+                            >
+
+                                <button
+                                    type="submit"
+                                    class="read-btn"
+                                    title="Mark as Read"
+                                >
+                                    <i class="fa-solid fa-check"></i>
+                                </button>
+
+                            </form>
+
+                        <% } %>
+
+                        <form
+                            action="/notifications/<%= notification._id %>/delete"
+                            method="POST"
+                            onsubmit="return confirm('Delete this notification?')"
+                        >
+
+                            <button
+                                type="submit"
+                                class="delete-btn"
+                                title="Delete Notification"
+                            >
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <% if (!notification.isRead) { %>
+
+                        <span class="unread-dot"></span>
+
+                    <% } %>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    <% } %>
+
+</main>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/notifications-live.js"></script>
+```
+
+</body>
+</html>

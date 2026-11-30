@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hometown Hub | Find Your People</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement">
+        ✨ Your hometown has a story. Be part of it!
+        <a href="#communities">Explore Now <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <a href="/" class="logo">
+            <i class="fa-solid fa-house-chimney"></i>
+            Hometown<span>Hub.</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+    <a href="#home" class="active">Home</a>
+    <a href="#communities">Communities</a>
+    <a href="#moments">Moments</a>
+    <a href="#events">Events</a>
+    <a href="#about">About</a>
+
+    <% if (isLoggedIn) { %>
+        <a href="/notifications" class="notification-bell-btn" title="Notifications">
+            <span class="bell-icon">🔔</span>
+
+            <% if (unreadNotificationCount > 0) { %>
+                <span class="notification-badge">
+                    <%= unreadNotificationCount > 99 ? "99+" : unreadNotificationCount %>
+                </span>
+            <% } %>
+        </a>
+    <% } %>
+</nav>
+
+        <div class="nav-actions">
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <a href="/login" class="login-btn">Log In</a>
+            <a href="/signup" class="signup-btn">
+                Get Started <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                THE PLACE FOR YOUR PEOPLE
+            </div>
+
+            <h1>
+                Every Place Has
+                <span class="purple-text">A Story.</span>
+                Find <span class="orange-text">Yours.</span>
+            </h1>
+
+            <p>
+                From the streets you grew up on to the people who make
+                them special. Discover local communities, share stories,
+                and create memories that last forever.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#communities" class="primary-btn">
+                    Explore Communities
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+
+                <a href="#about" class="secondary-btn">
+                    <i class="fa-solid fa-circle-play"></i>
+                    How It Works
+                </a>
+
+            </div>
+
+            <div class="hero-social">
+
+                <div class="avatar-group">
+                    <span>👩🏻</span>
+                    <span>👨🏽</span>
+                    <span>👩🏾</span>
+                    <span>🧑🏻</span>
+                </div>
+
+                <div>
+                    <strong>Find your kind of people</strong>
+                    <small>Discover. Connect. Belong.</small>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1000"
+                    alt="Friends enjoying time together">
+            </div>
+
+            <div class="floating-card card-one">
+                <div class="floating-icon">🎉</div>
+                <div>
+                    <strong>Something's Happening!</strong>
+                    <p>Discover local events</p>
+                </div>
+            </div>
+
+            <div class="floating-card card-two">
+                <div class="floating-icon">💬</div>
+                <div>
+                    <strong>Good Conversations</strong>
+                    <p>Start in your community</p>
+                </div>
+            </div>
+
+            <div class="hero-decoration decoration-one">✳</div>
+            <div class="hero-decoration decoration-two">✦</div>
+
+        </div>
+
+    </section>
+
+    <!-- MOVING BANNER -->
+    <div class="moving-banner">
+        <div class="banner-track">
+            ✳ FIND YOUR PEOPLE &nbsp;&nbsp;
+            ✦ SHARE YOUR STORY &nbsp;&nbsp;
+            ✳ CELEBRATE YOUR ROOTS &nbsp;&nbsp;
+            ✦ MAKE NEW MEMORIES &nbsp;&nbsp;
+            ✳ FIND YOUR PEOPLE &nbsp;&nbsp;
+            ✦ SHARE YOUR STORY &nbsp;&nbsp;
+            ✳ CELEBRATE YOUR ROOTS
+        </div>
+    </div>
+
+    <!-- COMMUNITIES -->
+    <section class="communities-section" id="communities">
+
+        <div class="section-header">
+
+            <div>
+                <span class="section-label">✳ DISCOVER YOUR CORNER</span>
+
+                <h2>
+                    Your Next Favorite
+                    <span>Community Awaits.</span>
+                </h2>
+            </div>
+
+            <p>
+                Whether you're new in town or have lived here forever,
+                there's a community waiting for you.
+            </p>
+
+        </div>
+
+        <!-- SEARCH AND FILTERS -->
+        <div class="community-controls">
+
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="text"
+                    id="communitySearch"
+                    placeholder="Search Pune, Nashik, Mumbai...">
+            </div>
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Places</button>
+                <button class="filter-btn" data-filter="Maharashtra">Maharashtra</button>
+                <button class="filter-btn" data-filter="Karnataka">Karnataka</button>
+                <button class="filter-btn" data-filter="Delhi">Delhi</button>
+            </div>
+
+        </div>
+
+        <!-- COMMUNITY CARDS INSERTED BY JAVASCRIPT -->
+        <div class="community-grid" id="communityGrid"></div>
+
+        <p id="noResults" class="no-results" hidden>
+            No communities found. Try another city! ✨
+        </p>
+
+    </section>
+
+    <!-- MOMENTS -->
+    <section class="moments-section" id="moments">
+
+        <div class="section-header">
+            <div>
+                <span class="section-label">✦ LITTLE THINGS, BIG FEELINGS</span>
+
+                <h2>
+                    It's The Moments
+                    <span>That Make A Place.</span>
+                </h2>
+            </div>
+
+            <p>
+                Every neighborhood has stories worth sharing.
+                Here's what makes hometown connections special.
+            </p>
+        </div>
+
+        <div class="moments-grid">
+
+            <div class="moment-card moment-one">
+                <div class="moment-emoji">☕</div>
+                <h3>Chai & Conversations</h3>
+                <p>The best stories start over a cup.</p>
+            </div>
+
+            <div class="moment-card moment-two">
+                <div class="moment-emoji">🎊</div>
+                <h3>Festivals Together</h3>
+                <p>Every celebration feels better with friends.</p>
+            </div>
+
+            <div class="moment-card moment-three">
+                <div class="moment-emoji">📸</div>
+                <h3>Old Streets, New Memories</h3>
+                <p>Some places never leave your heart.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- EVENTS -->
+    <section class="events-section" id="events">
+
+        <div class="section-header">
+            <div>
+                <span class="section-label">✳ DON'T MISS OUT</span>
+
+                <h2>
+                    Good Things Happen
+                    <span>When We Meet.</span>
+                </h2>
+            </div>
+
+            <p>
+                Discover the kind of activities and gatherings
+                your community can organize.
+            </p>
+        </div>
+
+        <div class="events-grid">
+
+            <div class="event-card">
+                <div class="event-icon">🎨</div>
+
+                <div>
+                    <span>COMMUNITY EVENT IDEA</span>
+                    <h3>Local Art & Culture Day</h3>
+                    <p>Celebrate creativity in your hometown.</p>
+                </div>
+            </div>
+
+            <div class="event-card">
+                <div class="event-icon">🌿</div>
+
+                <div>
+                    <span>COMMUNITY EVENT IDEA</span>
+                    <h3>Weekend Clean-Up Drive</h3>
+                    <p>Make your neighborhood beautiful together.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-section" id="about">
+
+        <span class="section-label">✦ SIMPLE AS 1, 2, 3</span>
+
+        <h2>Belonging Is <span>Easy.</span></h2>
+
+        <div class="steps-grid">
+
+            <div class="step-card">
+                <span class="step-number">01</span>
+                <div class="step-emoji">🔎</div>
+                <h3>Find Your Place</h3>
+                <p>Explore communities by hometown and interests.</p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-number">02</span>
+                <div class="step-emoji">🤝</div>
+                <h3>Meet Your People</h3>
+                <p>Join conversations that matter to you.</p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-number">03</span>
+                <div class="step-emoji">✨</div>
+                <h3>Make It Yours</h3>
+                <p>Share stories, attend events and stay connected.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="cta-section">
+
+        <span>✳ THIS IS YOUR SIGN</span>
+
+        <h2>
+            Good People. Great Places.
+            <span>Real Connections.</span>
+        </h2>
+
+        <a href="#communities" class="cta-btn">
+            Discover Your Community
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-main">
+
+            <a href="/" class="logo">
+                <i class="fa-solid fa-house-chimney"></i>
+                Hometown<span>Hub.</span>
+            </a>
+
+            <p>Made for the places we call home.</p>
+
+            <a href="#home">Back to Top ↑</a>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Hometown Hub. All rights reserved.
+        </div>
+
+    </footer>
+
+    <!-- NOTIFICATION -->
+    <div class="toast" id="toast"></div>
+
+    <script src="/script.js"></script>
+
+</body>
+</html>

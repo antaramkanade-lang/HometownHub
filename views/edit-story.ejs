@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Story | Hometown Hub</title>
+
+    <link rel="stylesheet" href="/dashboard.css">
+    <link rel="stylesheet" href="/share-story.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <nav class="dashboard-nav">
+
+        <a href="/" class="dashboard-logo">
+            <i class="fa-solid fa-location-dot"></i>
+            Hometown<span>Hub</span>
+        </a>
+
+        <div class="dashboard-actions">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/my-stories" class="profile-btn">My Stories</a>
+        </div>
+
+    </nav>
+
+    <main class="share-story-container">
+
+        <div class="welcome-badge">✦ MANAGE YOUR STORIES</div>
+
+        <h1>Edit Your <span>Story</span> ✏️</h1>
+
+        <p class="share-story-subtitle">
+            Update your story and save your changes.
+        </p>
+
+        <div class="share-story-card">
+
+            <form action="/my-stories/<%= story._id %>/edit" method="POST">
+
+                <label for="content">Your Story</label>
+
+                <textarea
+                    name="content"
+                    id="content"
+                    rows="7"
+                    maxlength="1000"
+                    placeholder="Write your story..."
+                ><%= story.content %></textarea>
+
+                <% if (story.image) { %>
+                    <p style="color:#b7b7d4;">Current Image:</p>
+
+                    <img
+                        src="<%= story.image %>"
+                        alt="Story image"
+                        style="width:100%;max-height:300px;object-fit:contain;border-radius:12px;"
+                    >
+                <% } %>
+
+                <button type="submit" class="publish-story-btn">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Save Changes
+                </button>
+
+                <a href="/my-stories" class="dashboard-btn">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

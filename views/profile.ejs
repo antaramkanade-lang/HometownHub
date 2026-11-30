@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | Hometown Hub</title>
+
+    <link rel="stylesheet" href="/profile.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="profile-navbar">
+
+        <a href="/" class="brand">
+            <i class="fa-solid fa-location-dot"></i>
+            Hometown<span>Hub</span>
+        </a>
+
+        <div class="nav-links">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/">Explore</a>
+    <a href="/profile" class="active">My Profile</a>
+
+    <a href="/notifications" class="notification-bell-btn" title="Notifications">
+        <span class="bell-icon">🔔</span>
+
+        <% if (unreadNotificationCount > 0) { %>
+            <span class="notification-badge">
+                <%= unreadNotificationCount > 99 ? "99+" : unreadNotificationCount %>
+            </span>
+        <% } %>
+    </a>
+</div>
+
+    </nav>
+
+    <main class="profile-container">
+
+        <div class="page-heading">
+
+            <div class="eyebrow">
+                ✦ YOUR PERSONAL SPACE
+            </div>
+
+            <h1>Make It <span>Yours.</span></h1>
+
+            <p>
+                Tell your hometown community a little about yourself.
+            </p>
+
+        </div>
+
+        <% if (typeof user !== "undefined") { %>
+
+        <div class="profile-layout">
+
+            <aside class="profile-preview">
+
+                <div class="cover-decoration"></div>
+
+                <div class="avatar-wrapper">
+
+                    <% if (user.profilePicture) { %>
+
+                        <img
+                            src="<%= user.profilePicture %>"
+                            alt="Profile picture"
+                            id="previewImage"
+                        >
+
+                    <% } else { %>
+
+                        <div class="default-avatar" id="defaultAvatar">
+                            <%= user.name.charAt(0).toUpperCase() %>
+                        </div>
+
+                        <img
+                            src=""
+                            alt="Profile picture preview"
+                            id="previewImage"
+                            style="display:none;"
+                        >
+
+                    <% } %>
+
+                </div>
+
+                <h2><%= user.name %></h2>
+
+                <p class="hometown">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <%= user.hometown %>
+                </p>
+
+                <p class="bio-preview">
+                    <%= user.bio || "Your story starts here. Add a bio to introduce yourself!" %>
+                </p>
+
+                <div class="interest-preview">
+
+                    <% if (user.interests && user.interests.length) { %>
+
+                        <% user.interests.forEach(interest => { %>
+                            <span><%= interest %></span>
+                        <% }) %>
+
+                    <% } else { %>
+
+                        <span>✨ New Member</span>
+
+                    <% } %>
+
+                </div>
+
+                <div class="profile-divider"></div>
+
+                <p class="member-since">
+                    <i class="fa-regular fa-calendar"></i>
+                    Member since
+                    <%= new Date(user.createdAt).toLocaleDateString("en-IN", {
+                        month: "long",
+                        year: "numeric"
+                    }) %>
+                </p>
+
+            </aside>
+
+            <section class="profile-form-card">
+
+                <div class="form-header">
+                    <div>
+                        <h2>Edit Profile</h2>
+                        <p>Update your details whenever you like.</p>
+                    </div>
+
+                    <div class="form-header-icon">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </div>
+                </div>
+
+                <form
+                    action="/profile"
+                    method="POST"
+                    enctype="multipart/form-data"
+                    id="profileForm"
+                >
+
+                    <div class="form-group">
+
+                        <label for="profilePicture">
+                            Profile Picture
+                        </label>
+
+                        <div class="upload-box">
+
+                            <i class="fa-solid fa-camera"></i>
+
+                            <div>
+                                <strong>Choose a photo</strong>
+                                <p>JPG, PNG or WEBP · Max 2 MB</p>
+                            </div>
+
+                            <input
+                                type="file"
+                                name="profilePicture"
+                                id="profilePicture"
+                                accept="image/jpeg,image/png,image/webp"
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                value="<%= user.name %>"
+                                maxlength="80"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="hometown">Hometown</label>
+
+                            <input
+                                type="text"
+                                id="hometown"
+                                name="hometown"
+                                value="<%= user.hometown %>"
+                                maxlength="100"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            value="<%= user.email %>"
+                            disabled
+                        >
+
+                        <small>Your email cannot be changed here.</small>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="bio">About Me</label>
+
+                        <textarea
+                            id="bio"
+                            name="bio"
+                            maxlength="300"
+                            rows="4"
+                            placeholder="Tell us something interesting about yourself..."
+                        ><%= user.bio || "" %></textarea>
+
+                        <small>Maximum 300 characters</small>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>My Interests</label>
+
+                        <p class="field-description">
+                            Choose the things you love.
+                        </p>
+
+                        <div class="interests-grid">
+
+                            <%
+                                const options = [
+                                    ["Music", "🎵"],
+                                    ["Photography", "📸"],
+                                    ["Travel", "✈️"],
+                                    ["Food", "🍕"],
+                                    ["Technology", "💻"],
+                                    ["Art", "🎨"],
+                                    ["Sports", "⚽"],
+                                    ["Gaming", "🎮"]
+                                ];
+                            %>
+
+                            <% options.forEach(([interest, emoji]) => { %>
+
+                                <label class="interest-option">
+
+                                    <input
+                                        type="checkbox"
+                                        name="interests"
+                                        value="<%= interest %>"
+                                        <%= user.interests && user.interests.includes(interest) ? "checked" : "" %>
+                                    >
+
+                                    <span>
+                                        <%= emoji %> <%= interest %>
+                                    </span>
+
+                                </label>
+
+                            <% }) %>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="save-button">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Save Changes
+                    </button>
+
+                </form>
+
+            </section>
+
+        </div>
+
+        <% } %>
+
+    </main>
+
+    <div class="success-toast" id="successToast">
+        <i class="fa-solid fa-circle-check"></i>
+        Profile updated successfully!
+    </div>
+
+    <script src="/profile.js"></script>
+
+    <script src="/socket.io/socket.io.js"></script>
+<script src="/notifications-live.js"></script>
+
+</body>
+</html>

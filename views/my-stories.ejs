@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Stories | Hometown Hub</title>
+
+    <link rel="stylesheet" href="/dashboard.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="dashboard-nav">
+
+    <a href="/" class="dashboard-logo">
+        <i class="fa-solid fa-location-dot"></i>
+        Hometown<span>Hub</span>
+    </a>
+
+    <div class="dashboard-actions">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/communities" class="profile-btn">Communities</a>
+
+        <a href="/notifications" class="notification-bell-btn" title="Notifications">
+            <span class="bell-icon">🔔</span>
+
+            <% if (unreadNotificationCount > 0) { %>
+                <span class="notification-badge">
+                    <%= unreadNotificationCount > 99 ? "99+" : unreadNotificationCount %>
+                </span>
+            <% } %>
+        </a>
+    </div>
+
+</nav>
+
+    <main class="dashboard-container">
+
+        <div class="welcome-badge">
+            ✦ YOUR SHARED EXPERIENCES
+        </div>
+
+        <h1>My <span>Stories</span> 💬</h1>
+
+        <p class="dashboard-subtitle">
+            All the stories you've shared with your communities.
+        </p>
+        <a href="/share-story" class="dashboard-btn">
+    <i class="fa-solid fa-plus"></i>
+    Share New Story
+</a>
+
+        <% if (myPosts.length > 0) { %>
+
+            <div class="stories-grid">
+
+                <% myPosts.forEach(post => { %>
+
+                    <article class="story-card">
+
+                        <div class="story-header">
+                            <span class="story-community">
+                                🌍 <%= post.community ? post.community.name : "Community unavailable" %>
+                            </span>
+
+                            <span class="story-date">
+                                <%= new Date(post.createdAt).toLocaleDateString("en-IN") %>
+                            </span>
+                        </div>
+
+                        <% if (post.content) { %>
+                            <p class="story-content"><%= post.content %></p>
+                        <% } %>
+
+                        <% if (post.image) { %>
+                            <img
+                                src="<%= post.image %>"
+                                alt="Story image"
+                                class="story-image"
+                            >
+                        <% } %>
+
+                        <div class="story-footer">
+
+                            <span>
+                                ❤️ <%= post.likes ? post.likes.length : 0 %> Likes
+                            </span>
+
+                            <span>
+                                💬 <%= post.comments ? post.comments.length : 0 %> Comments
+                            </span>
+
+                        </div>
+
+                        <div class="story-manage-actions">
+
+    <a href="/my-stories/<%= post._id %>/edit" class="story-edit-btn">
+        <i class="fa-solid fa-pen"></i>
+        Edit
+    </a>
+
+    <form
+        action="/my-stories/<%= post._id %>/delete"
+        method="POST"
+        onsubmit="return confirm('Are you sure you want to delete this story?');"
+    >
+        <button type="submit" class="story-delete-btn">
+            <i class="fa-solid fa-trash"></i>
+            Delete
+        </button>
+    </form>
+
+</div>
+
+                        <% if (post.community) { %>
+                            <a
+                                href="/communities/<%= post.community._id %>"
+                                class="dashboard-btn"
+                            >
+                                View Community →
+                            </a>
+                        <% } %>
+
+                    </article>
+
+                <% }) %>
+
+            </div>
+
+        <% } else { %>
+
+            <div class="my-communities-empty stories-empty">
+
+                <div class="empty-community-icon">📖</div>
+
+                <h3>No stories shared yet!</h3>
+
+                <p>
+                    Join a community and share your first story.
+                </p>
+
+                <a href="/communities">
+                    Explore Communities →
+                </a>
+
+            </div>
+
+        <% } %>
+
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+<script src="/notifications-live.js"></script>
+
+</body>
+</html>
